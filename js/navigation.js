@@ -27,5 +27,6 @@
   mount.innerHTML =
     '<nav class="sidebar app-sidebar" aria-label="Основная навигация"><div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>'+links.map(item).join('')+
     '<div class="nav-divider"></div><div class="nav-caption">НАСТРОЙКИ</div>'+tools.map(item).join('')+'</nav>'+
-    '<nav class="bottom-nav app-bottom-nav" aria-label="Быстрая навигация">'+mobileLinks.map(item).join('')+'</nav>'+\n    '<a class="mobile-profile-shortcut" href="settings.html" aria-label="Открыть профиль"><span class="icon icon-settings" aria-hidden="true"></span><span>Профиль</span></a>';
+    '<nav class="bottom-nav app-bottom-nav" aria-label="Быстрая навигация">'+mobileLinks.map(item).join('')+'</nav>'+
+    '<a class="mobile-profile-shortcut" href="settings.html" aria-label="Открыть профиль"><span class="icon icon-settings" aria-hidden="true"></span><span>Профиль</span></a>';
 })();
