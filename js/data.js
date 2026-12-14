@@ -4,53 +4,81 @@
 
 const PROGRAM = [
   {
-    id: 1, title: "Форма и объём",
-    desc: "Кубы, цилиндры, сферы. Основа всего.",
-    lessons: [
-      { id:"1-1", title:"Куб в перспективе", games:["Roblox"], tasks:["task-1-1-a","task-1-1-b"] },
-      { id:"1-2", title:"Цилиндр и сфера", games:["Doors","Roblox"], tasks:["task-1-2-a"] },
-      { id:"1-3", title:"Фигура из кубов", games:["Roblox","Doors"], tasks:["task-1-3-a"] },
-      { id:"1-4", title:"Сложная конструкция", games:["Pressure","Doors"], tasks:["task-1-4-a"] }
+    id:1,title:"Пространство и объём",
+    desc:"Базовые принципы формы, перспективы и перекрытий — ровно настолько, насколько они нужны для рисунка.",
+    lessons:[
+      {id:"1-1",title:"Перспектива без угадывания",games:["Roblox"],tasks:["task-1-1-a","task-1-1-b"]},
+      {id:"1-2",title:"Сфера, цилиндр и ось формы",games:["Doors","Roblox"],tasks:["task-1-2-a"]},
+      {id:"1-3",title:"Как формы соединяются",games:["Roblox","Doors"],tasks:["task-1-3-a"]},
+      {id:"1-4",title:"Органические и жёсткие массы",games:["Pressure","Doors"],tasks:["task-1-4-a"]}
     ]
   },
   {
-    id: 2, title: "Свет и тень",
-    desc: "Почему персонажи выглядят мёртвыми.",
-    lessons: [
-      { id:"2-1", title:"Блик и полутень", games:["Hollow Knight"], tasks:["task-2-1-a"] },
-      { id:"2-2", title:"Собственная и падающая тень", games:["Ultrakill","Hollow Knight"], tasks:["task-2-2-a"] },
-      { id:"2-3", title:"Холодное и тёплое", games:["Ultrakill"], tasks:["task-2-3-a"] },
-      { id:"2-4", title:"Свет на персонаже", games:["Hollow Knight","Silksong"], tasks:["task-2-4-a"] }
+    id:2,title:"Голова и лицо",
+    desc:"Не набор символов, а единая голова с направлением, плоскостями и согласованными чертами.",
+    lessons:[
+      {id:"6-1",title:"Объём головы и челюсть",games:["Hollow Knight","Deltarune"],tasks:["task-6-1-a"]},
+      {id:"6-2",title:"Ось лица и расположение черт",games:["Deltarune","OneShot"],tasks:["task-6-2-a"]},
+      {id:"6-3",title:"Нос как выступающая форма",games:["Silksong","Deltarune"],tasks:["task-6-3-a"]},
+      {id:"6-4",title:"Глаза, брови и выражение",games:["Undertale","Deltarune"],tasks:["task-6-4-a"]}
     ]
   },
   {
-    id: 3, title: "Материалы",
-    desc: "Текстура поверх формы и света.",
-    lessons: [
-      { id:"3-1", title:"Металл", games:["Ultrakill"], tasks:["task-3-1-a"] },
-      { id:"3-2", title:"Ткань и складки", games:["Hollow Knight","Silksong"], tasks:["task-3-2-a"] },
-      { id:"3-3", title:"Пиксель-арт", games:["Undertale","OneShot"], tasks:["task-3-3-a"] },
-      { id:"3-4", title:"Смешанный материал", games:["Deltarune"], tasks:["task-3-4-a"] }
+    id:3,title:"Волосы и аксессуары",
+    desc:"Как волосы и предметы охватывают голову, имеют толщину и располагаются перед ней или за ней.",
+    lessons:[
+      {id:"7-1",title:"Причёска как большая форма",games:["Silksong","Hollow Knight"],tasks:["task-7-1-a"]},
+      {id:"7-2",title:"Пряди, перекрытия и направление",games:["Deltarune","OneShot"],tasks:["task-7-2-a"]}
     ]
   },
   {
-    id: 4, title: "Поза и динамика",
-    desc: "Убираем застывшесть.",
-    lessons: [
-      { id:"4-1", title:"Линия действия", games:["Hollow Knight","Ultrakill"], tasks:["task-4-1-a"] },
-      { id:"4-2", title:"Вес и баланс", games:["Pressure","Doors"], tasks:["task-4-2-a"] },
-      { id:"4-3", title:"Напряжение", games:["Pressure","Doors"], tasks:["task-4-3-a"] },
-      { id:"4-4", title:"Динамичная поза", games:["Ultrakill","Silksong"], tasks:["task-4-4-a"] }
+    id:4,title:"Тело, поза и соединения",
+    desc:"От общего движения к связному телу: голова, грудная клетка, таз и конечности работают вместе.",
+    lessons:[
+      {id:"4-1",title:"Линия действия",games:["Hollow Knight","Ultrakill"],tasks:["task-4-1-a"]},
+      {id:"4-2",title:"Вес и баланс",games:["Pressure","Doors"],tasks:["task-4-2-a"]},
+      {id:"7-3",title:"Шея, плечи и переходы форм",games:["Silksong","Deltarune"],tasks:["task-7-3-a"]},
+      {id:"4-3",title:"Напряжение и сжатие позы",games:["Pressure","Doors"],tasks:["task-4-3-a"]},
+      {id:"4-4",title:"Динамичная поза",games:["Ultrakill","Silksong"],tasks:["task-4-4-a"]}
     ]
   },
   {
-    id: 5, title: "Стиль и персонажи",
-    desc: "Почему персонажи читаются с 5 пикселей.",
-    lessons: [
-      { id:"5-1", title:"Силуэт", games:["Hollow Knight","OneShot"], tasks:["task-5-1-a"] },
-      { id:"5-2", title:"Иерархия деталей", games:["Silksong","Deltarune"], tasks:["task-5-2-a"] },
-      { id:"5-3", title:"Цветовой характер", games:["Undertale","Deltarune"], tasks:["task-5-3-a"] },
-      { id:"5-4", title:"Свой персонаж", games:["Все"], tasks:["task-5-4-a"] }
+    id:5,title:"Одежда и складки",
+    desc:"Одежда должна обхватывать тело, иметь толщину, натяжение и понятные места соединения.",
+    lessons:[
+      {id:"8-1",title:"Одежда поверх тела",games:["Hollow Knight","Silksong"],tasks:["task-8-1-a"]},
+      {id:"3-2",title:"Ткань, натяжение и складки",games:["Hollow Knight","Silksong"],tasks:["task-3-2-a"]},
+      {id:"8-2",title:"Толщина ткани, подкладка и края",games:["Deltarune","Pressure"],tasks:["task-8-2-a"]}
+    ]
+  },
+  {
+    id:6,title:"Свет и материалы",
+    desc:"Сначала единое освещение и читаемые тональные массы, затем особенности поверхности.",
+    lessons:[
+      {id:"2-1",title:"Свет и тень на форме",games:["Hollow Knight"],tasks:["task-2-1-a"]},
+      {id:"2-2",title:"Контакт и падающая тень",games:["Ultrakill","Hollow Knight"],tasks:["task-2-2-a"]},
+      {id:"2-4",title:"Свет на целом персонаже",games:["Hollow Knight","Silksong"],tasks:["task-2-4-a"]},
+      {id:"3-1",title:"Металл и отражения",games:["Ultrakill"],tasks:["task-3-1-a"]},
+      {id:"3-4",title:"Как разделять материалы",games:["Deltarune"],tasks:["task-3-4-a"]},
+      {id:"2-3",title:"Цветовая температура",games:["Ultrakill"],tasks:["task-2-3-a"]}
+    ]
+  },
+  {
+    id:7,title:"Визуальный дизайн",
+    desc:"Силуэт, иерархия деталей, цвет и стилизация — решения, которые делают персонажа узнаваемым.",
+    lessons:[
+      {id:"5-1",title:"Силуэт и узнаваемость",games:["Hollow Knight","OneShot"],tasks:["task-5-1-a"]},
+      {id:"5-2",title:"Иерархия крупных и мелких деталей",games:["Silksong","Deltarune"],tasks:["task-5-2-a"]},
+      {id:"5-3",title:"Палитра и характер",games:["Undertale","Deltarune"],tasks:["task-5-3-a"]},
+      {id:"3-3",title:"Стилизация и пиксельная форма",games:["Undertale","OneShot"],tasks:["task-3-3-a"]}
+    ]
+  },
+  {
+    id:8,title:"Законченная иллюстрация",
+    desc:"Объединяем навыки в одной работе и учимся доводить её до ясного результата.",
+    lessons:[
+      {id:"8-3",title:"Путь от эскиза к финалу",games:["Все"],tasks:["task-8-3-a"]},
+      {id:"5-4",title:"Собственный персонаж: полный проект",games:["Все"],tasks:["task-5-4-a"]}
     ]
   }
 ];
@@ -78,6 +106,16 @@ const LESSON_TASKS = {
   "task-5-2-a": { title:"3 персонажа с иерархией", desc:"Главная деталь → второстепенные.", difficulty:"high", lesson:"5-2" },
   "task-5-3-a": { title:"3 персонажа, 3-4 цвета", desc:"Подпиши, что цвет говорит о характере.", difficulty:"medium", lesson:"5-3" },
   "task-5-4-a": { title:"Свой персонаж: 3 этапа", desc:"Конструкция → свет → финал.", difficulty:"high", lesson:"5-4" }
+  "task-6-1-a":{title:"Одна голова — три ракурса",desc:"Сделай фронтальный вид, три четверти и профиль. Сохрани общую высоту черепа, форму челюсти и положение ушей.",difficulty:"medium",lesson:"6-1"},
+  "task-6-2-a":{title:"Ось лица на трёх поворотах",desc:"Проведи центральную ось и линии бровей, основания носа и подбородка. Покажи, как линии огибают объём головы.",difficulty:"medium",lesson:"6-2"},
+  "task-6-3-a":{title:"Три варианта носа",desc:"Нарисуй нос спереди, в три четверти и сбоку. В каждом ракурсе покажи переносицу, основание и выступ, не обводя всё одинаково.",difficulty:"medium",lesson:"6-3"},
+  "task-6-4-a":{title:"Одна голова — три выражения",desc:"Меняй брови, веки, щёки и рот, сохраняя конструкцию головы и положение черт.",difficulty:"medium",lesson:"6-4"},
+  "task-7-1-a":{title:"Три силуэта причёски",desc:"На одной голове сделай три разных общих объёма волос. Отдели волосы, лежащие спереди, от тех, что уходят за голову.",difficulty:"medium",lesson:"7-1"},
+  "task-7-2-a":{title:"Пряди в трёх направлениях",desc:"Раздели причёску на крупные группы, покажи перекрытия и направление роста. Не рисуй отдельные волоски.",difficulty:"medium",lesson:"7-2"},
+  "task-7-3-a":{title:"Голова, шея и плечевой пояс",desc:"Нарисуй три поворота головы с шеей и плечами. Проверь, как шея входит в грудную клетку и как меняются плечи.",difficulty:"medium",lesson:"7-3"},
+  "task-8-1-a":{title:"Одежда на одной позе",desc:"Нарисуй корпус без одежды, затем добавь рубашку или куртку. Сохрани видимую толщину ткани и места, где ткань касается тела.",difficulty:"medium",lesson:"8-1"},
+  "task-8-2-a":{title:"Край куртки и подкладка",desc:"Покажи раскрытый борт или отогнутый рукав: внешняя ткань, толщина края и подкладка должны читаться как одна вещь.",difficulty:"high",lesson:"8-2"},
+  "task-8-3-a":{title:"Одна иллюстрация от миниатюры до финала",desc:"Сделай три мини-композиции, выбери одну, уточни персонажа, отдели крупные тона и только затем добавь детали.",difficulty:"high",lesson:"8-3"},
 };
 
 // Стили
