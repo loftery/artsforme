@@ -219,7 +219,14 @@ function initTheme(){
 }
 
 async function boot(){
-  await initDB();
+  // IndexedDB is needed only for gallery images. Its failure must not block
+  // the rest of the application (lessons, tasks, progress and themes).
+  try {
+    await initDB();
+  } catch (error) {
+    db = null;
+    console.warn('Artsforme: IndexedDB недоступна; продолжаем без хранилища изображений.', error);
+  }
   initTheme();
   checkAchievements();
   if(typeof onReady === 'function') onReady();
