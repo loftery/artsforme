@@ -520,3 +520,10 @@ body[data-radius="round"] .workshop-head,body[data-radius="round"] .workshop-car
  .app-bottom-nav{display:none}
  body{padding-bottom:20px}
 }
+/* Mobile navigation: keep Profile directly reachable on narrow screens */
+@media(max-width:899px){
+ .app-bottom-nav{display:flex;justify-content:space-between;gap:1px;padding-left:3px;padding-right:3px}
+ .app-bottom-nav a{flex:1 1 0;min-width:0;padding-left:1px;padding-right:1px;font-size:clamp(8px,2.45vw,10px);gap:4px}
+ .app-bottom-nav a span:last-child{max-width:100%;overflow:hidden;text-overflow:clip}
+ .app-bottom-nav a .icon{width:21px;height:21px}
+}
