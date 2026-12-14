@@ -12,8 +12,11 @@ const THEMES = {
 };
 
 function applyTheme(themeId) {
-  const t = THEMES[themeId] || THEMES.default;
-  const linkId = 'gfont-' + themeId;
+  let customization = null;
+  try { customization = JSON.parse(localStorage.getItem('artsforme_customization') || 'null'); } catch (e) {}
+  const selectedId = customization && THEMES[customization.theme] ? customization.theme : themeId;
+  const t = THEMES[selectedId] || THEMES.default;
+  const linkId = 'gfont-' + selectedId;
   if (!document.getElementById(linkId) && t.googleFont) {
     const link = document.createElement('link');
     link.id = linkId;
@@ -22,26 +25,23 @@ function applyTheme(themeId) {
     document.head.appendChild(link);
   }
   document.body.style.fontFamily = t.font;
-  for (const [k,v] of Object.entries(t.vars)) {
-    document.documentElement.style.setProperty(k, v);
+  for (const [k,v] of Object.entries(t.vars)) document.documentElement.style.setProperty(k, v);
+  document.body.dataset.theme = selectedId;
+  localStorage.setItem('artist_theme', selectedId);
+  if (!customization) return;
+  const vars = {'--bg':customization.bg,'--bg2':customization.bg2,'--card':customization.card,'--accent':customization.accent,'--text':customization.text};
+  for (const [k,v] of Object.entries(vars)) if (v) document.documentElement.style.setProperty(k,v);
+  if (customization.accent) {
+    document.documentElement.style.setProperty('--accent2',customization.accent);
+    document.documentElement.style.setProperty('--accent-soft',customization.accent+'22');
   }
-  document.body.dataset.theme = themeId;
-  localStorage.setItem('artist_theme', themeId);
-  try {
-    const c = JSON.parse(localStorage.getItem('artsforme_customization') || 'null');
-    if (c) {
-      const overrides = {'--bg':c.bg,'--card':c.card,'--accent':c.accent,'--text':c.text,'--accent2':c.accent,'--accent-soft':c.accent+'22'};
-      for (const [k,v] of Object.entries(overrides)) if (v) document.documentElement.style.setProperty(k,v);
-      const fonts = {system:'system-ui, sans-serif',serif:'Georgia, serif',mono:'ui-monospace, monospace',rounded:'Trebuchet MS, sans-serif'};
-      document.body.style.fontFamily = fonts[c.font] || t.font;
-      document.body.dataset.density = c.density || 'comfortable';
-      document.body.dataset.radius = c.radius || 'soft';
-      document.body.style.setProperty('--custom-card-padding', c.density === 'compact' ? '12px' : '20px');
-      document.body.style.setProperty('--custom-radius', c.radius === 'sharp' ? '4px' : c.radius === 'round' ? '22px' : '12px');
-      let style = document.getElementById('artsforme-custom-css');
-      if (!style) { style = document.createElement('style'); style.id = 'artsforme-custom-css'; document.head.appendChild(style); }
-      style.textContent = 'body[data-density="compact"] .card, body[data-density="compact"] .custom-section { padding: 12px !important; } body[data-radius="sharp"] .card, body[data-radius="sharp"] .custom-section { border-radius: 4px !important; } body[data-radius="round"] .card, body[data-radius="round"] .custom-section { border-radius: 22px !important; }';
-    }
-  } catch (e) { /* ignore invalid local customization */ }
+  const fonts = {system:'system-ui, sans-serif',serif:'Georgia, serif',mono:'ui-monospace, monospace',rounded:'Trebuchet MS, sans-serif'};
+  document.body.style.fontFamily = fonts[customization.font] || t.font;
+  document.body.dataset.density = customization.density || 'comfortable';
+  document.body.dataset.radius = customization.radius || 'soft';
+  document.body.style.setProperty('--custom-radius',customization.radius==='sharp'?'4px':customization.radius==='round'?'22px':'12px');
+  let style = document.getElementById('artsforme-custom-css');
+  if (!style) { style = document.createElement('style'); style.id = 'artsforme-custom-css'; document.head.appendChild(style); }
+  style.textContent = 'body[data-density="compact"] .card,body[data-density="compact"] .custom-section{padding:12px!important}body[data-radius="sharp"] .card,body[data-radius="sharp"] .custom-section{border-radius:4px!important}body[data-radius="round"] .card,body[data-radius="round"] .custom-section{border-radius:22px!important}';
 }
 window.APP_THEMES = { THEMES, applyTheme };

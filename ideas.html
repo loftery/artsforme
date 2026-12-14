@@ -1,70 +1,46 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Идеи — Путь Художника</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div class="topbar">
-  <div class="brand"><div class="brand-mark">A</div><span>Путь Художника</span></div>
-</div>
-
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Творческая мастерская — Artsforme</title><link rel="stylesheet" href="css/style.css">
+<style>
+.workshop-head{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(125deg,var(--card),var(--bg2));margin-bottom:16px}.workshop-head h1{margin:0 0 7px}.workshop-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.workshop-grid{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:14px;align-items:start}.workshop-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.workshop-card h2{font-size:16px;margin:0 0 12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--text)}
+.result-kicker{font-size:10px;letter-spacing:.1em;color:var(--accent2);font-weight:800}.result-card h2{font-size:22px;margin:8px 0}.result-card p{font-size:13px;line-height:1.65}.result-block{padding:11px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}.result-block strong{font-size:11px;color:var(--accent2)}.result-block p{margin:5px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.saved-list{display:grid;gap:8px;margin-top:10px}.saved-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg2)}.saved-item strong{font-size:12px}.saved-item button{border:0;background:none;color:var(--accent2)}.note{font-size:11px;color:var(--muted);line-height:1.5}@media(max-width:760px){.workshop-grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="topbar"><div class="brand"><div class="brand-mark">A</div><span>Artsforme</span></div></div>
 <nav class="sidebar" aria-label="Основная навигация">
-  <a href="index.html"><span class="icon icon-home" aria-hidden="true"></span>Дашборд</a>
-  <a href="learn.html"><span class="icon icon-book" aria-hidden="true"></span>Обучение</a>
-  <a href="tasks.html"><span class="icon icon-task" aria-hidden="true"></span>Задачи</a>
-  <a href="gallery.html"><span class="icon icon-image" aria-hidden="true"></span>Галерея</a>
-  <a href="styles.html"><span class="icon icon-palette" aria-hidden="true"></span>Стили</a>
-  <a href="ideas.html" class="active"><span class="icon icon-bulb" aria-hidden="true"></span>Идеи</a>
-  <a href="settings.html"><span class="icon icon-settings" aria-hidden="true"></span>Настройки</a>
-</nav>
-
-<div class="main-wrap">
-  <div class="content">
-    <h1>Идеи от скуки</h1>
-    <p class="sub">Случайная игра + стиль.</p>
-    
-    <div class="card" style="text-align:center; padding:40px 20px;">
-      <div id="ideaIcon" class="icon icon-palette idea-mark" aria-hidden="true"></div>
-      <h2 id="ideaTitle" style="font-size:20px; margin-bottom:8px;">Нажми кнопку</h2>
-      <p id="ideaDesc" style="color:var(--muted); margin-bottom:24px;"></p>
-      <button class="btn btn-primary btn-block" onclick="rollIdea()">Сгенерировать идею</button>
-    </div>
-  </div>
-</div>
-
-<nav class="bottom-nav" aria-label="Быстрая навигация">
-  <a href="index.html"><span class="icon icon-home" aria-hidden="true"></span><span>Главная</span></a>
-  <a href="learn.html"><span class="icon icon-book" aria-hidden="true"></span><span>Уроки</span></a>
-  <a href="tasks.html"><span class="icon icon-task" aria-hidden="true"></span><span>Задачи</span></a>
-  <a href="gallery.html"><span class="icon icon-image" aria-hidden="true"></span><span>Галерея</span></a>
-  <a href="settings.html"><span class="icon icon-settings" aria-hidden="true"></span><span>Профиль</span></a>
-</nav>
-
-<script src="js/data.js"></script>
-<script src="js/themes.js"></script>
-<script src="js/app.js"></script>
+<a href="index.html"><span class="icon icon-home"></span>Главная</a><a href="learn.html"><span class="icon icon-book"></span>Обучение</a><a href="tasks.html"><span class="icon icon-task"></span>Практика</a><a href="gallery.html"><span class="icon icon-image"></span>Галерея</a><a href="styles.html"><span class="icon icon-palette"></span>Стили</a><a href="ideas.html" class="active"><span class="icon icon-bulb"></span>Мастерская</a><a href="progress.html"><span class="icon icon-task"></span>Прогресс</a><a href="customize.html"><span class="icon icon-palette"></span>Оформление</a><a href="settings.html"><span class="icon icon-settings"></span>Профиль</a></nav>
+<div class="main-wrap"><main class="content">
+<header class="workshop-head"><h1>Творческая мастерская</h1><p>Собирай задачу под нужный навык: персонажи, головы, волосы, одежда, складки, объём, свет, материалы и композиция. Каждая идея содержит порядок работы и конкретный результат.</p></header>
+<div class="workshop-grid">
+<section class="workshop-card"><h2>Параметры задания</h2>
+<div class="field"><label for="focus">Направление</label><select id="focus"><option value="character">Персонаж</option><option value="head">Голова, лицо и волосы</option><option value="clothes">Одежда и складки</option><option value="form">Объём и соединения</option><option value="light">Свет и материалы</option><option value="scene">Сцена и композиция</option><option value="creature">Существо или монстр</option></select></div>
+<div class="field"><label for="difficulty">Сложность</label><select id="difficulty"><option value="any">Любая</option><option value="low">Небольшая</option><option value="medium">Средняя</option><option value="high">Составная</option></select></div>
+<div class="field"><label for="format">Формат</label><select id="format"><option>Лист разработки</option><option>Законченная иллюстрация</option><option>Учебный этюд</option><option>Последовательность кадров</option></select></div>
+<button class="btn btn-primary btn-block" id="generate">Собрать задание</button><p class="note">Сохранённые идеи остаются в этом браузере. Само нажатие кнопки не даёт XP — опыт начисляется за учебную и практическую работу.</p>
+<h2 style="margin-top:22px">Сохранённые идеи</h2><div id="savedList" class="saved-list"></div></section>
+<section class="workshop-card result-card" aria-live="polite"><span class="result-kicker">СЛЕДУЮЩАЯ РАБОТА</span><h2 id="ideaTitle">Выбери направление</h2><p id="ideaDesc">Мастерская предложит конкретную работу, последовательность действий и проверяемый результат.</p>
+<div class="result-block"><strong>Порядок работы</strong><p id="ideaSteps">—</p></div><div class="result-block"><strong>Что должно получиться</strong><p id="ideaOutput">—</p></div><div class="result-block"><strong>Ограничение</strong><p id="ideaLimit">—</p></div>
+<div class="actions"><button class="btn btn-primary" id="saveIdea" disabled>Сохранить идею</button><button class="btn btn-ghost" id="another" disabled>Другой вариант</button></div></section>
+</div></main></div>
+<nav class="bottom-nav"><a href="index.html"><span class="icon icon-home"></span><span>Главная</span></a><a href="learn.html"><span class="icon icon-book"></span><span>Уроки</span></a><a href="tasks.html"><span class="icon icon-task"></span><span>Практика</span></a><a href="gallery.html"><span class="icon icon-image"></span><span>Галерея</span></a><a href="settings.html"><span class="icon icon-settings"></span><span>Профиль</span></a></nav>
 <script>
-function onReady() {
-  rollIdea(); // Сразу показываем первую идею
-}
-
-window.rollIdea = function() {
-  const pool = APP_DATA.CREATIVE_TASKS;
-  const random = pool[Math.floor(Math.random() * pool.length)];
-  
-  document.getElementById('ideaTitle').textContent = random.title;
-  document.getElementById('ideaDesc').innerHTML = `
-    Игра: <b>${random.game}</b><br>
-    ${random.desc || ''}
-  `;
-  document.getElementById('ideaIcon').className = 'icon icon-palette idea-mark';
-};
-
-APP.boot();
-</script>
-</body>
-</html>
+const BANK=[
+['character','medium','Персонаж с читаемым силуэтом','Разработай героя, чей характер считывается по общей форме, одежде и позе.','1. Сделай три маленьких силуэта. 2. Выбери один и уточни крупные массы. 3. Добавь одежду поверх конструкции. 4. Заверши ограниченной палитрой.','Лист с тремя силуэтами и одним законченным персонажем.','Не добавляй мелкие украшения, пока силуэт не читается в маленьком размере.'],
+['character','high','Один персонаж — три состояния','Покажи героя в спокойной, напряжённой и динамичной позе. Сохрани узнаваемость.','1. Зафиксируй неизменные признаки дизайна. 2. Построй три линии действия. 3. Проверь баланс и перекрытия. 4. Повтори элементы костюма.','Три позы на одном листе с единым дизайном.','Не меняй пропорции головы, характерные элементы и палитру.'],
+['head','medium','Голова в трёх ракурсах','Разработай одну стилизованную голову спереди, в три четверти и сбоку.','1. Наметь объём черепа и челюсти. 2. Проведи ось лица. 3. Расположи нос как выступающую форму. 4. Раздели волосы на крупные пряди, обхватывающие голову.','Три согласованных ракурса одной головы.','Не копируй один и тот же контур лица во всех ракурсах.'],
+['head','low','Причёска как цельная форма','Создай причёску из крупных масс, чтобы волосы не выглядели наклеенными полосками.','1. Нарисуй голову без волос. 2. Обозначь общий объём причёски. 3. Раздели его на 3–5 крупных прядей. 4. Покажи, что лежит спереди, а что уходит за голову.','Одна голова с тремя вариантами причёски.','Не прорисовывай отдельные волоски; работай крупными группами.'],
+['clothes','medium','Куртка с видимой изнанкой','Нарисуй раскрытую куртку так, чтобы внутренняя сторона читалась частью одной вещи.','1. Наметь корпус и плечи. 2. Построй внешний контур куртки. 3. Покажи толщину борта и место выворачивания. 4. Добавь складки от натяжения и сжатия.','Персонаж в раскрытой куртке с лицевой и внутренней сторонами ткани.','Изнанка должна повторять конструкцию куртки и соединяться с внешней тканью.'],
+['clothes','high','Складки на согнутом рукаве','Разбери, как ткань меняется на локте, когда рука сгибается.','1. Наметь руку. 2. Отметь зоны натяжения у плеча, локтя и запястья. 3. Проведи крупные складки между натяжением и сжатием. 4. Уточни только складки, объясняющие форму.','Два варианта рукава: свободный и натянутый.','Не заполняй поверхность одинаковыми зигзагами.'],
+['form','medium','Голова, шея и плечи','Сделай поворот головы так, чтобы шея соединяла её с корпусом, а не выглядела приставленной.','1. Обозначь направление головы и грудной клетки. 2. Найди наклон шеи. 3. Покажи переход трапеций в плечи. 4. Проверь перекрытия подбородка, шеи и воротника.','Три наброска с разным поворотом головы.','Проверяй общую ось и переходы, а не только отдельные части.'],
+['form','low','Аксессуар в трёх ракурсах','Выбери шапку, рюкзак или наплечник и покажи его в трёх поворотах.','1. Определи общий объём. 2. Наметь ось и крупные плоскости. 3. Проверь толщину и места крепления. 4. Сравни силуэты.','Три ракурса одного аксессуара.','Предмет должен сохранять толщину и узнаваемость.'],
+['light','medium','Один персонаж, один источник света','Покажи, как свет проходит по голове, волосам, одежде и аксессуарам.','1. Выбери источник света. 2. Отметь направление на крупных массах. 3. Раздели свет и тень. 4. Добавь контактные и падающие тени там, где они объясняют соприкосновение.','Персонаж в трёх крупных тональных группах.','Не добавляй контурный свет повсюду.'],
+['light','high','Три материала в одном костюме','Сделай ткань, металл и матовую поверхность различимыми при одном освещении.','1. Нарисуй костюм с тремя материалами. 2. Сохрани направление света. 3. Различи характер блика и перехода тона. 4. Сравни результат в чёрно-белом виде.','Фрагмент костюма с тремя читаемыми материалами.','Не меняй источник света ради каждого материала.'],
+['scene','medium','Персонаж взаимодействует с предметом','Создай сцену, где герой действительно взаимодействует с предметом.','1. Выбери простое действие. 2. Размести крупные массы сцены. 3. Свяжи позу с предметом через точки контакта. 4. Разведи планы.','Одна иллюстрация с персонажем и предметом.','Главное действие должно читаться без мелких деталей фона.'],
+['creature','medium','Существо с необычной анатомией','Придумай существо, чья форма связана с понятным способом движения.','1. Реши, как оно передвигается. 2. Сделай три силуэта. 3. Обозначь главную массу и опорные части. 4. Добавь детали, поддерживающие движение.','Три силуэта и одно уточнённое существо.','Каждая крупная деталь должна объяснять функцию или характер.'],
+['creature','high','Мягкие и жёсткие формы','Сочетай органические массы с панцирем, бронёй или механическими деталями.','1. Выбери основную мягкую массу. 2. Добавь 2–3 жёстких элемента. 3. Покажи соединения и перекрытия. 4. Проверь силуэт и возможность движения.','Дизайн существа с обозначенными материалами и соединениями.','Не превращай все части в одинаковые геометрические блоки.']
+];
+let current=null;const $=id=>document.getElementById(id);
+function generate(){const f=$('focus').value,d=$('difficulty').value;let pool=BANK.filter(x=>x[0]===f&&(d==='any'||x[1]===d));if(!pool.length)pool=BANK.filter(x=>x[0]===f);current=pool[Math.floor(Math.random()*pool.length)];$('ideaTitle').textContent=current[2];$('ideaDesc').textContent=current[3]+' Формат: '+$('format').value.toLowerCase()+'.';$('ideaSteps').textContent=current[4];$('ideaOutput').textContent=current[5];$('ideaLimit').textContent=current[6];$('saveIdea').disabled=false;$('another').disabled=false}
+function saved(){try{return JSON.parse(localStorage.getItem('artsforme_saved_ideas')||'[]')}catch(e){return []}}
+function renderSaved(){const a=saved();$('savedList').innerHTML=a.length?a.map((x,i)=>'<div class="saved-item"><strong>'+String(x.title).replace(/[&<>"]/g,'')+'</strong><button type="button" data-remove="'+i+'">Удалить</button></div>').join(''):'<p class="note">Пока ничего не сохранено.</p>';$('savedList').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const v=saved();v.splice(Number(b.dataset.remove),1);localStorage.setItem('artsforme_saved_ideas',JSON.stringify(v));renderSaved()}))}
+$('generate').addEventListener('click',generate);$('another').addEventListener('click',generate);$('saveIdea').addEventListener('click',()=>{if(!current)return;const a=saved();if(!a.some(x=>x.title===current[2]))a.unshift({title:current[2],desc:current[3],steps:current[4],output:current[5],limit:current[6]});localStorage.setItem('artsforme_saved_ideas',JSON.stringify(a.slice(0,30)));renderSaved()});renderSaved();
+</script></body></html>
