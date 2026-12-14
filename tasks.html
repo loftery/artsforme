@@ -51,71 +51,47 @@
 <script src="js/themes.js"></script>
 <script src="js/app.js"></script>
 <script>
-let currentFilter = 'all';
-
-function onReady(){
-  bindEvents();
-  renderTasks();
-}
-
+let currentFilter='all';
+let currentModule='all';
+function onReady(){bindEvents();fillModuleFilter();renderTasks();}
 function bindEvents(){
-  document.getElementById('filterTabs').onclick = e => {
-    const chip = e.target.closest('.filter-chip');
-    if(!chip) return;
-    currentFilter = chip.dataset.filter;
-    document.querySelectorAll('#filterTabs .filter-chip').forEach(c=>c.classList.remove('active'));
-    chip.classList.add('active');
-    renderTasks();
-  };
-}
-
-function renderTasks(){
-  const wrap = document.getElementById('tasksWrap');
-  let items = [];
-
-  // Собираем задачи
-  if(currentFilter === 'all' || currentFilter === 'lesson'){
-    Object.keys(APP_DATA.LESSON_TASKS).forEach(id => {
-      items.push({ ...APP_DATA.LESSON_TASKS[id], id, type: 'lesson' });
-    });
-  }
-  if(currentFilter === 'all' || currentFilter === 'creative'){
-    APP_DATA.CREATIVE_TASKS.forEach(t => {
-      items.push({ ...t, type: 'creative' });
-    });
-  }
-
-  if(!items.length){
-    wrap.innerHTML = '<div class="empty"><h3>Нет задач</h3></div>';
-    return;
-  }
-
-  // Берем выполненные задачи напрямую из состояния APP
-  const doneTasks = APP.state.tasks || {};
-
-  wrap.innerHTML = items.map(t => {
-    const isDone = doneTasks[t.id] === 'done';
-    return `
-      <div class="task ${isDone?'done':''}" onclick="toggleTask('${t.id}')">
-        <button class="task-check">${isDone?'✓':''}</button>
-        <div class="task-body">
-          <h4>${t.title}</h4>
-          <div class="task-tags">
-            <span class="tag">${t.type === 'lesson' ? 'Учебная' : 'Творческая'}</span>
-            ${t.game ? `<span class="tag">${t.game}</span>` : ''}
-          </div>
-          <p>${t.desc || ''}</p>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-window.toggleTask = function(id) {
-  APP.toggleTask(id);
+ document.getElementById('filterTabs').addEventListener('click',e=>{
+  const chip=e.target.closest('.filter-chip');if(!chip)return;
+  currentFilter=chip.dataset.filter;
+  document.querySelectorAll('#filterTabs .filter-chip').forEach(x=>x.classList.toggle('active',x===chip));
   renderTasks();
-};
-
+ });
+ document.getElementById('moduleFilter').addEventListener('change',e=>{currentModule=e.target.value;renderTasks();});
+}
+function fillModuleFilter(){
+ const select=document.getElementById('moduleFilter');
+ APP_DATA.PROGRAM.forEach(level=>{const option=document.createElement('option');option.value=String(level.id);option.textContent=level.title;select.appendChild(option);});
+}
+function lessonInfo(id){
+ for(const level of APP_DATA.PROGRAM){const lesson=level.lessons.find(x=>x.id===id);if(lesson)return {level:level.title,lesson:lesson.title,id:lesson.id,levelId:level.id};}
+ return null;
+}
+function renderTasks(){
+ const wrap=document.getElementById('tasksWrap');let items=[];
+ if(currentFilter==='all'||currentFilter==='lesson'){
+  Object.keys(APP_DATA.LESSON_TASKS).forEach(id=>{const t=APP_DATA.LESSON_TASKS[id],meta=lessonInfo(t.lesson);items.push({...t,id,type:'lesson',meta});});
+ }
+ if(currentFilter==='all'||currentFilter==='creative'){
+  APP_DATA.CREATIVE_TASKS.forEach(t=>items.push({...t,type:'creative',meta:null}));
+ }
+ items=items.filter(t=>currentModule==='all'||(t.meta&&String(t.meta.levelId)===currentModule));
+ if(!items.length){wrap.innerHTML='<div class="empty"><h3>Здесь пока нет заданий</h3><p>Для этого фильтра не найдено упражнений.</p></div>';return;}
+ const done=APP.state.tasks||{};
+ wrap.innerHTML=items.map(t=>{
+  const complete=done[t.id]==='done';
+  const difficulty=t.difficulty==='low'?'Начальная':t.difficulty==='high'?'Составная':'Средняя';
+  const lessonLink=t.meta?'<a href="learn.html?lesson='+encodeURIComponent(t.meta.id)+'" style="display:inline-block;margin-top:8px;color:var(--accent2);font-size:11px;font-weight:700">Открыть связанный урок →</a>':'';
+  const context=t.meta?'<span class="tag">'+t.meta.level+'</span><span class="tag">'+t.meta.lesson+'</span>':'<span class="tag">'+(t.game||'Творческое')+'</span>';
+  return '<article class="task '+(complete?'done':'')+'"><button class="task-check" type="button" aria-label="'+(complete?'Отменить выполнение':'Отметить выполненным')+'" onclick="toggleTask(\''+t.id+'\')">'+(complete?'✓':'')+'</button><div class="task-body"><h4>'+escapeTask(t.title)+'</h4><div class="task-tags">'+context+'<span class="tag diff-'+(t.difficulty||'medium')+'">'+difficulty+'</span></div><p>'+escapeTask(t.desc||'')+'</p>'+lessonLink+'</div></article>';
+ }).join('');
+}
+function escapeTask(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.toggleTask=function(id){APP.toggleTask(id);renderTasks();};
 APP.boot();
 </script>
 </body>

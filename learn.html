@@ -186,7 +186,14 @@ function renderLevels(){
 }
 window.toggleDetails=function(id){const el=document.getElementById('lesson-'+id);if(!el)return;el.classList.toggle('expanded');const b=el.querySelector('.lesson-open');if(b){const open=el.classList.contains('expanded');b.textContent=open?'Свернуть':'Открыть урок';b.setAttribute('aria-expanded',String(open));}};
 window.toggleLesson=function(id){APP.toggleLesson(id);renderLevels();const el=document.getElementById('lesson-'+id);if(el){el.classList.add('expanded');const b=el.querySelector('.lesson-open');if(b){b.textContent='Свернуть';b.setAttribute('aria-expanded','true');}}};
-function onReady(){renderLevels();}
+function onReady(){
+ renderLevels();
+ const lessonId=new URLSearchParams(location.search).get('lesson');
+ if(lessonId){
+  const target=document.getElementById('lesson-'+lessonId);
+  if(target){target.classList.add('expanded');const button=target.querySelector('.lesson-open');if(button){button.textContent='Свернуть';button.setAttribute('aria-expanded','true');}target.scrollIntoView({behavior:'smooth',block:'start'});}
+ }
+}
 APP.boot();
 </script>
 </body></html>
