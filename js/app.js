@@ -43,7 +43,7 @@ const ACHIEVEMENTS = [
   { id:"eight_lessons", title:"Уже не случайность", desc:"Заверши восемь уроков.", icon:"▥", category:"Обучение", rarity:"Необычное", check:s=>Object.keys(s.progress).length>=8 },
   { id:"twelve_lessons", title:"Системный подход", desc:"Заверши двенадцать уроков.", icon:"▦", category:"Обучение", rarity:"Редкое", check:s=>Object.keys(s.progress).length>=12 },
   { id:"sixteen_lessons", title:"Длинная дистанция", desc:"Заверши шестнадцать уроков.", icon:"▧", category:"Обучение", rarity:"Эпическое", check:s=>Object.keys(s.progress).length>=16 },
-  { id:"full_course", title:"Курс пройден", desc:"Заверши все уроки текущей программы.", icon:"◆", category:"Обучение", rarity:"Легендарное", check:s=>Object.keys(s.progress).length>=20 },
+  { id:"full_course", title:"Курс пройден", desc:"Заверши все уроки текущей программы.", icon:"◆", category:"Обучение", rarity:"Легендарное", check:s=>Object.keys(s.progress).filter(id=>APP_DATA.PROGRAM.some(level=>level.lessons.some(lesson=>lesson.id===id))).length>=APP_DATA.PROGRAM.reduce((n,level)=>n+level.lessons.length,0) },
   { id:"first_task", title:"От теории к делу", desc:"Выполни первое практическое задание.", icon:"✎", category:"Практика", rarity:"Обычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=1 },
   { id:"five_tasks", title:"Практика решает", desc:"Выполни пять заданий.", icon:"▧", category:"Практика", rarity:"Обычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=5 },
   { id:"ten_tasks", title:"Работа руками", desc:"Выполни десять заданий.", icon:"⚒", category:"Практика", rarity:"Необычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=10 },
