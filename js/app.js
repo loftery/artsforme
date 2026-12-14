@@ -192,9 +192,9 @@ function toggleTask(id){
 
 function addGalleryItem(item) {
   state.meta.push(item);
-  addXP(15, 'рисунок загружен');
   saveState();
   checkAchievements();
+  showToast('Рисунок добавлен в галерею');
 }
 
 function delGalleryItem(id) {
