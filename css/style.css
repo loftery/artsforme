@@ -487,3 +487,22 @@ body[data-theme="oneshot"] .eyebrow{color:var(--accent2)}
 .achievement-item.earned{border-color:var(--accent2)}
 .achievement-item.earned .achievement-state{color:var(--accent2);font-weight:700}
 @media(max-width:600px){.achievements-grid{grid-template-columns:1fr}.achievement-item{padding:10px}.achievement-state{font-size:10px}}
+
+
+/* Theme completion: secondary modules use the same palette and shape controls. */
+.workshop-head,.workshop-card,.achievement,.rank,.summary-pill{color:var(--text);background:var(--card);border-color:var(--line)}
+.workshop-head{background:linear-gradient(125deg,var(--card),var(--bg2))}
+.workshop-head p,.achievement small,.rank small,.summary-pill span{color:var(--muted)}
+.result-block,.saved-item{color:var(--text);background:var(--bg2);border-color:var(--line)}
+.result-block p,.saved-item strong{color:var(--text)}
+.result-block strong,.saved-item button{color:var(--accent2)}
+.workshop-card .field select,.workshop-card select{color:var(--text);background:var(--bg2);border-color:var(--line);font-family:inherit}
+.achievement .medal{background:var(--accent-soft);color:var(--accent2)}
+.achievement.locked{background:var(--bg2)}
+.rank.reached{background:var(--accent-soft);border-color:var(--accent)}
+.summary-pill strong{color:var(--text)}
+body[data-density="compact"] .workshop-card,body[data-density="compact"] .workshop-head,body[data-density="compact"] .achievement,body[data-density="compact"] .rank,body[data-density="compact"] .summary-pill{padding:11px!important}
+body[data-radius="sharp"] .workshop-head,body[data-radius="sharp"] .workshop-card,body[data-radius="sharp"] .result-block,body[data-radius="sharp"] .saved-item,body[data-radius="sharp"] .achievement,body[data-radius="sharp"] .rank,body[data-radius="sharp"] .summary-pill{border-radius:4px!important}
+body[data-radius="round"] .workshop-head,body[data-radius="round"] .workshop-card,body[data-radius="round"] .result-block,body[data-radius="round"] .saved-item,body[data-radius="round"] .achievement,body[data-radius="round"] .rank,body[data-radius="round"] .summary-pill{border-radius:22px!important}
+.task-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:12px;font-weight:700}
+.task-toolbar select{min-width:220px;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text);font:inherit}

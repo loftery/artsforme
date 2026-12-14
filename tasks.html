@@ -35,7 +35,8 @@
       <button class="filter-chip" data-filter="creative">Творческие</button>
     </div>
 
-    <div id="tasksWrap"></div>
+    <div class="task-toolbar"><label for="moduleFilter">Раздел курса</label><select id="moduleFilter" aria-label="Фильтр по разделу курса"><option value="all">Все разделы</option></select></div>
+    <div id="tasksWrap" aria-live="polite"></div>
   </div>
 </div>
 
@@ -53,7 +54,7 @@
 <script>
 let currentFilter='all';
 let currentModule='all';
-function onReady(){bindEvents();fillModuleFilter();renderTasks();}
+function onReady(){fillModuleFilter();bindEvents();renderTasks();}
 function bindEvents(){
  document.getElementById('filterTabs').addEventListener('click',e=>{
   const chip=e.target.closest('.filter-chip');if(!chip)return;
@@ -61,10 +62,12 @@ function bindEvents(){
   document.querySelectorAll('#filterTabs .filter-chip').forEach(x=>x.classList.toggle('active',x===chip));
   renderTasks();
  });
- document.getElementById('moduleFilter').addEventListener('change',e=>{currentModule=e.target.value;renderTasks();});
+ const moduleSelect=document.getElementById('moduleFilter');
+ if(moduleSelect)moduleSelect.addEventListener('change',e=>{currentModule=e.target.value;renderTasks();});
 }
 function fillModuleFilter(){
  const select=document.getElementById('moduleFilter');
+ if(!select)return;
  APP_DATA.PROGRAM.forEach(level=>{const option=document.createElement('option');option.value=String(level.id);option.textContent=level.title;select.appendChild(option);});
 }
 function lessonInfo(id){
