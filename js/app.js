@@ -23,28 +23,55 @@ const store = {
 };
 
 const RANKS = [
-  { minXP: 0, title: "Новичок", icon: "◇" },
-  { minXP: 50, title: "Ученик", icon: "✎" },
-  { minXP: 150, title: "Начинающий", icon: "◈" },
-  { minXP: 300, title: "Практик", icon: "⌁" },
-  { minXP: 500, title: "Художник", icon: "▧" },
-  { minXP: 800, title: "Мастер", icon: "✧" },
-  { minXP: 1200, title: "Гуру", icon: "◆" },
-  { minXP: 2000, title: "Легенда", icon: "♛" }
+  { minXP: 0, title: "Начинающий", icon: "◇" },
+  { minXP: 100, title: "Наблюдатель", icon: "⌕" },
+  { minXP: 300, title: "Исследователь формы", icon: "◈" },
+  { minXP: 650, title: "Практик", icon: "✎" },
+  { minXP: 1100, title: "Конструктор", icon: "▱" },
+  { minXP: 1750, title: "Иллюстратор", icon: "▧" },
+  { minXP: 2600, title: "Дизайнер", icon: "✧" },
+  { minXP: 3700, title: "Экспериментатор", icon: "⌘" },
+  { minXP: 5100, title: "Визуальный мыслитель", icon: "❖" },
+  { minXP: 6800, title: "Мастер", icon: "◆" },
+  { minXP: 8800, title: "Виртуоз", icon: "♜" },
+  { minXP: 11200, title: "Легенда", icon: "♛" }
 ];
 
 const ACHIEVEMENTS = [
-  { id: "first_draw", title: "Первый шаг", desc: "Загрузи свой первый рисунок", icon: "✦", check: (s) => s.meta.length >= 1 },
-  { id: "ten_draw", title: "Коллекционер", desc: "Загрузи 10 рисунков", icon: "▤", check: (s) => s.meta.length >= 10 },
-  { id: "first_lesson", title: "В учении — свет", desc: "Пройди первый урок", icon: "◉", check: (s) => Object.keys(s.progress).length >= 1 },
-  { id: "five_lessons", title: "Способный", desc: "Пройди 5 уроков", icon: "◎", check: (s) => Object.keys(s.progress).length >= 5 },
-  { id: "streak_3", title: "В ударе", desc: "Занимайся 3 дня подряд", icon: "◆", check: (s) => s.streak.count >= 3 },
-  { id: "streak_7", title: "Марафонец", desc: "Занимайся 7 дней подряд", icon: "➤", check: (s) => s.streak.count >= 7 },
-  { id: "full_course", title: "Путь пройден", desc: "Заверши все 20 уроков курса", icon: "◆", check: (s) => Object.keys(s.progress).length >= 20 },
-  { id: "first_task", title: "От теории к делу", desc: "Выполни своё первое задание", icon: "✎", check: (s) => Object.values(s.tasks).filter(v => v === "done").length >= 1 },
-  { id: "ten_tasks", title: "Практика решает", desc: "Выполни 10 заданий", icon: "▧", check: (s) => Object.values(s.tasks).filter(v => v === "done").length >= 10 },
-  { id: "five_drawings", title: "Мини-галерея", desc: "Сохрани 5 своих рисунков", icon: "▤", check: (s) => s.meta.length >= 5 },
-  { id: "first_stage", title: "Первая ступень", desc: "Заверши все уроки первого раздела", icon: "◈", check: (s) => ["1-1","1-2","1-3","1-4"].every(id => !!s.progress[id]) }
+  { id:"first_lesson", title:"Первая страница", desc:"Заверши первый урок.", icon:"◉", category:"Обучение", rarity:"Обычное", check:s=>Object.keys(s.progress).length>=1 },
+  { id:"four_lessons", title:"Вошёл в ритм", desc:"Заверши четыре урока.", icon:"▤", category:"Обучение", rarity:"Обычное", check:s=>Object.keys(s.progress).length>=4 },
+  { id:"eight_lessons", title:"Уже не случайность", desc:"Заверши восемь уроков.", icon:"▥", category:"Обучение", rarity:"Необычное", check:s=>Object.keys(s.progress).length>=8 },
+  { id:"twelve_lessons", title:"Системный подход", desc:"Заверши двенадцать уроков.", icon:"▦", category:"Обучение", rarity:"Редкое", check:s=>Object.keys(s.progress).length>=12 },
+  { id:"sixteen_lessons", title:"Длинная дистанция", desc:"Заверши шестнадцать уроков.", icon:"▧", category:"Обучение", rarity:"Эпическое", check:s=>Object.keys(s.progress).length>=16 },
+  { id:"full_course", title:"Курс пройден", desc:"Заверши все уроки текущей программы.", icon:"◆", category:"Обучение", rarity:"Легендарное", check:s=>Object.keys(s.progress).length>=20 },
+  { id:"first_task", title:"От теории к делу", desc:"Выполни первое практическое задание.", icon:"✎", category:"Практика", rarity:"Обычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=1 },
+  { id:"five_tasks", title:"Практика решает", desc:"Выполни пять заданий.", icon:"▧", category:"Практика", rarity:"Обычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=5 },
+  { id:"ten_tasks", title:"Работа руками", desc:"Выполни десять заданий.", icon:"⚒", category:"Практика", rarity:"Необычное", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=10 },
+  { id:"fifteen_tasks", title:"Упорный практик", desc:"Выполни пятнадцать заданий.", icon:"⚙", category:"Практика", rarity:"Редкое", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=15 },
+  { id:"twenty_tasks", title:"Испытания позади", desc:"Выполни двадцать заданий.", icon:"♜", category:"Практика", rarity:"Эпическое", check:s=>Object.values(s.tasks).filter(v=>v==="done").length>=20 },
+  { id:"first_draw", title:"Первый экспонат", desc:"Добавь первый рисунок в галерею.", icon:"✦", category:"Портфолио", rarity:"Обычное", check:s=>s.meta.length>=1 },
+  { id:"five_drawings", title:"Мини-галерея", desc:"Сохрани пять рисунков.", icon:"▤", category:"Портфолио", rarity:"Обычное", check:s=>s.meta.length>=5 },
+  { id:"ten_draw", title:"Коллекционер", desc:"Сохрани десять рисунков.", icon:"▣", category:"Портфолио", rarity:"Необычное", check:s=>s.meta.length>=10 },
+  { id:"twenty_drawings", title:"Архивариус", desc:"Сохрани двадцать рисунков.", icon:"▦", category:"Портфолио", rarity:"Редкое", check:s=>s.meta.length>=20 },
+  { id:"thirty_drawings", title:"Большое портфолио", desc:"Сохрани тридцать рисунков.", icon:"▧", category:"Портфолио", rarity:"Эпическое", check:s=>s.meta.length>=30 },
+  { id:"streak_3", title:"Три дня в деле", desc:"Занимайся три дня подряд.", icon:"◆", category:"Постоянство", rarity:"Обычное", check:s=>s.streak.count>=3 },
+  { id:"streak_7", title:"Неделя практики", desc:"Занимайся семь дней подряд.", icon:"➤", category:"Постоянство", rarity:"Необычное", check:s=>s.streak.count>=7 },
+  { id:"streak_14", title:"Две недели движения", desc:"Занимайся четырнадцать дней подряд.", icon:"✧", category:"Постоянство", rarity:"Редкое", check:s=>s.streak.count>=14 },
+  { id:"streak_30", title:"Месяц художника", desc:"Занимайся тридцать дней подряд.", icon:"♛", category:"Постоянство", rarity:"Легендарное", check:s=>s.streak.count>=30 },
+  { id:"xp_500", title:"Первые пятьсот", desc:"Набери 500 XP.", icon:"◈", category:"Путь", rarity:"Обычное", check:s=>s.xp>=500 },
+  { id:"xp_1500", title:"Полторы тысячи", desc:"Набери 1500 XP.", icon:"❖", category:"Путь", rarity:"Необычное", check:s=>s.xp>=1500 },
+  { id:"xp_3000", title:"Три тысячи", desc:"Набери 3000 XP.", icon:"✧", category:"Путь", rarity:"Редкое", check:s=>s.xp>=3000 },
+  { id:"xp_6000", title:"Большой путь", desc:"Набери 6000 XP.", icon:"♜", category:"Путь", rarity:"Эпическое", check:s=>s.xp>=6000 },
+  { id:"xp_10000", title:"Десять тысяч", desc:"Набери 10000 XP.", icon:"♛", category:"Путь", rarity:"Легендарное", check:s=>s.xp>=10000 },
+  { id:"first_stage", title:"Первая ступень", desc:"Заверши все уроки первого раздела.", icon:"◈", category:"Мастерство", rarity:"Необычное", check:s=>["1-1","1-2","1-3","1-4"].every(id=>!!s.progress[id]) },
+  { id:"second_stage", title:"Свет изучен", desc:"Заверши все уроки второго раздела.", icon:"☼", category:"Мастерство", rarity:"Редкое", check:s=>["2-1","2-2","2-3","2-4"].every(id=>!!s.progress[id]) },
+  { id:"third_stage", title:"Материалы изучены", desc:"Заверши все уроки третьего раздела.", icon:"▨", category:"Мастерство", rarity:"Редкое", check:s=>["3-1","3-2","3-3","3-4"].every(id=>!!s.progress[id]) },
+  { id:"fourth_stage", title:"Движение найдено", desc:"Заверши все уроки четвёртого раздела.", icon:"➶", category:"Мастерство", rarity:"Редкое", check:s=>["4-1","4-2","4-3","4-4"].every(id=>!!s.progress[id]) },
+  { id:"fifth_stage", title:"Свой визуальный язык", desc:"Заверши все уроки пятого раздела.", icon:"✺", category:"Мастерство", rarity:"Эпическое", check:s=>["5-1","5-2","5-3","5-4"].every(id=>!!s.progress[id]) },
+  { id:"balanced_path", title:"Не зациклился", desc:"Заверши хотя бы по одному уроку в каждом из пяти разделов.", icon:"⌘", category:"Мастерство", rarity:"Редкое", check:s=>[1,2,3,4,5].every(n=>Object.keys(s.progress).some(id=>id.startsWith(n+"-"))) },
+  { id:"task_and_gallery", title:"От идеи к архиву", desc:"Выполни задание и добавь рисунок в галерею.", icon:"✧", category:"Творчество", rarity:"Необычное", check:s=>Object.values(s.tasks).includes("done")&&s.meta.length>=1 },
+  { id:"course_and_portfolio", title:"Есть что показать", desc:"Заверши десять уроков и сохрани пять рисунков.", icon:"▣", category:"Творчество", rarity:"Редкое", check:s=>Object.keys(s.progress).length>=10&&s.meta.length>=5 },
+  { id:"steady_creator", title:"Ровный темп", desc:"Заверши пять уроков, пять заданий и сохрани три рисунка.", icon:"❖", category:"Творчество", rarity:"Эпическое", check:s=>Object.keys(s.progress).length>=5&&Object.values(s.tasks).filter(v=>v==="done").length>=5&&s.meta.length>=3 }
 ];
 
 const state = {
@@ -165,9 +192,9 @@ function toggleTask(id){
 
 function addGalleryItem(item) {
   state.meta.push(item);
-  addXP(15, 'рисунок загружен');
   saveState();
   checkAchievements();
+  showToast('Рисунок добавлен в галерею');
 }
 
 function delGalleryItem(id) {

@@ -19,6 +19,8 @@
   <a href="gallery.html"><span class="icon icon-image" aria-hidden="true"></span>Галерея</a>
   <a href="styles.html"><span class="icon icon-palette" aria-hidden="true"></span>Стили</a>
   <a href="ideas.html"><span class="icon icon-bulb" aria-hidden="true"></span>Идеи</a>
+  <a href="progress.html"><span class="icon icon-task" aria-hidden="true"></span>Прогресс</a>
+  <a href="customize.html"><span class="icon icon-palette" aria-hidden="true"></span>Оформление</a>
   <a href="settings.html"><span class="icon icon-settings" aria-hidden="true"></span>Настройки</a>
 </nav>
 
@@ -70,6 +72,8 @@
         <a href="learn.html" class="btn btn-primary">Продолжить обучение</a>
         <a href="tasks.html" class="btn btn-ghost">Задачи</a>
         <a href="ideas.html" class="btn btn-ghost">Идеи от скуки</a>
+        <a href="progress.html" class="btn btn-ghost">Достижения</a>
+        <a href="customize.html" class="btn btn-ghost">Настроить сайт</a>
       </div>
     </div>
 
@@ -125,13 +129,13 @@ function onReady(){
   document.getElementById('achievementsSummary').textContent = unlocked.length === achievementCount
     ? 'Все награды собраны — отличный результат!'
     : 'Открыто ' + unlocked.length + ' из ' + achievementCount + ' достижений';
-  document.getElementById('achievementsGrid').innerHTML = APP.ACHIEVEMENTS.map(ach => {
+  document.getElementById('achievementsGrid').innerHTML = APP.ACHIEVEMENTS.slice(0, 6).map(ach => {
     const earned = unlocked.includes(ach.id);
     return '<article class="achievement-item' + (earned ? ' earned' : ' locked') + '">' +
       '<span class="achievement-icon" aria-hidden="true">' + ach.icon + '</span>' +
       '<span class="achievement-copy"><strong>' + ach.title + '</strong><small>' + ach.desc + '</small></span>' +
       '<span class="achievement-state">' + (earned ? 'Получено' : 'Закрыто') + '</span></article>';
-  }).join('');
+  }).join('') + '<a class="btn btn-ghost" href="progress.html">Все достижения и ранги →</a>';
   document.getElementById('tipBox').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
   const rank = APP.getRankInfo();
   document.getElementById('dashRankIcon').textContent = rank.current.icon;
