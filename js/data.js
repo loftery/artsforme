@@ -145,14 +145,14 @@ const CREATIVE_TASKS = [
   // Pressure
   { id:"c-pressure-1", game:"Pressure", style:"sketch", title:"Монстр за 30 секунд", desc:"Только поза. Никаких деталей.", difficulty:"low" },
   { id:"c-pressure-2", game:"Pressure", style:"comic", title:"Сцена напряжения", desc:"Плечи вверх, голова вжата. 2-3 кадра.", difficulty:"high" },
-  { id:"c-pressure-3", game:"Pressure", style:"grunge", title:"Оружие в гранже", desc:"Текстура, царапины, следы использования.", difficulty:"medium" },
+  { id:"c-pressure-3", game:"Pressure", style:"grunge", title:"Поверхность существа", desc:"Покажи три типа поверхности при одном источнике света.", difficulty:"medium" },
   // Hollow Knight
   { id:"c-hk-1", game:"Hollow Knight", style:"minimal", title:"Рыцарь: силуэт + 1 цвет", desc:"Узнаётся без деталей?", difficulty:"medium" },
   { id:"c-hk-2", game:"Hollow Knight", style:"sketch", title:"Плащ: только складки", desc:"5 минут. Зигзаг, не прямая.", difficulty:"low" },
   { id:"c-hk-3", game:"Hollow Knight", style:"comic", title:"Бой: 3 кадра", desc:"Движение, удар, пауза.", difficulty:"high" },
   // Silksong
   { id:"c-silk-1", game:"Silksong", style:"gothic", title:"Хорнет в готике", desc:"Изящные линии, игла.", difficulty:"high" },
-  { id:"c-silk-2", game:"Silksong", style:"sketch", title:"Игла за 5 минут", desc:"Только форма и направление.", difficulty:"low" },
+  { id:"c-silk-2", game:"Silksong", style:"sketch", title:"Плащ Хорнет за 5 минут", desc:"Сначала общий силуэт, затем крупные складки.", difficulty:"low" },
   { id:"c-silk-3", game:"Silksong", style:"anime", title:"Хорнет в аниме", desc:"Большие глаза, динамика.", difficulty:"high" },
   // Undertale
   { id:"c-ut-1", game:"Undertale", style:"pixel", title:"Санс 32×32", desc:"1 пиксель = 1 клетка.", difficulty:"medium" },
@@ -167,9 +167,9 @@ const CREATIVE_TASKS = [
   { id:"c-os-2", game:"OneShot", style:"pixel", title:"Спрайт 32×32", desc:"Пиксель без сглаживания.", difficulty:"medium" },
   { id:"c-os-3", game:"OneShot", style:"pixel", title:"Сцена: 3 кадра", desc:"Пиксельная история.", difficulty:"high" },
   // Ultrakill
-  { id:"c-ult-1", game:"Ultrakill", style:"grunge", title:"Гавриил в гранже", desc:"Металл, кровь, жёсткость.", difficulty:"high" },
+  { id:"c-ult-1", game:"Ultrakill", style:"grunge", title:"Гавриил: контраст материалов", desc:"Покажи металл, ткань и световые акценты без мелкой детализации.", difficulty:"high" },
   { id:"c-ult-2", game:"Ultrakill", style:"comic", title:"В1 в комиксе", desc:"Динамика, бой.", difficulty:"high" },
-  { id:"c-ult-3", game:"Ultrakill", style:"realism", title:"Оружие в реализме", desc:"Точные пропорции, металл.", difficulty:"high" }
+  { id:"c-ult-3", game:"Ultrakill", style:"realism", title:"V1: панели и отражения", desc:"Раздели крупные металлические поверхности и покажи отражённый свет.", difficulty:"high" }
 ];
 
 // Экспорт для использования в других файлах
