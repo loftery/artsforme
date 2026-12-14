@@ -3,7 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Идеи — Путь Художника</title>
+<title>Творческая мастерская — Artsforme</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><div class="brand-mark">A</div><span>Artsforme</span></div>
+</div>
+
+<nav class="sidebar" aria-label="Основная навигация">
+<a href="index.html" class=""><span class="icon icon-home" aria-hidden="true"></span>Главная</a>
+<a href="learn.html" class=""><span class="icon icon-book" aria-hidden="true"></span>Обучение</a>
+<a href="tasks.html" class=""><span class="icon icon-task" aria-hidden="true"></span>Практика</a>
+<a href="gallery.html" class=""><span class="icon icon-image" aria-hidden="true"></span>Галерея</a>
+<a href="styles.html" class=""><span class="icon icon-palette" aria-hidden="true"></span>Стили</a>
+<a href="ideas.html" class="active"><span class="icon icon-bulb" aria-hidden="true"></span>Мастерская</a>
+<a href="progress.html" class=""><span class="icon icon-task" aria-hidden="true"></span>Прогресс</a>
+<a href="customize.html" class=""><span class="icon icon-palette" aria-hidden="true"></span>Оформление</a>
+<a href="settings.html" class=""><span class="icon icon-settings" aria-hidden="true"></span>Профиль</a>
+</nav>
+
+<div class="main-wrap">
+  <div class="content">
+    <h1>Творческая мастерская</h1>
+    <p class="sub">Собирай конкретную задачу под нужный навык — от разработки головы и одежды до полноценной иллюстрации.</p>
+    <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+      <div><label for="focus">Направление</label><select id="focus" class="field"><option value="character">Персонаж</option><option value="head">Голова, лицо и волосы</option><option value="clothes">Одежда и складки</option><option value="form">Объём и соединения</option><option value="light">Свет и материалы</option><option value="scene">Сцена и композиция</option><option value="creature">Существо или монстр</option></select></div>
+      <div><label for="level">Сложность</label><select id="level" class="field"><option value="any">Любая</option><option value="low">Небольшая</option><option value="medium">Средняя</option><option value="high">Составная</option></select></div>
+      <div><label for="format">Формат</label><select id="format" class="field"><option>Лист разработки</option><option>Законченная иллюстрация</option><option>Учебный этюд</option><option>Последовательность кадров</option></select></div>
+    </div>
+    <section class="card" style="margin-top:14px">
+      <span class="tag">СЛЕДУЮЩАЯ ЗАДАЧА</span><h2 id="ideaTitle" style="margin:10px 0">Выбери направление</h2>
+      <p id="ideaDesc" style="line-height:1.65;color:var(--muted)">Мастерская предложит конкретную работу, последовательность действий и проверяемый результат.</p>
+      <h3>Порядок работы</h3><p id="ideaSteps" style="line-height:1.65">—</p>
+      <h3>Результат</h3><p id="ideaOutput">—</p>
+      <h3>Ограничение</h3><p id="ideaLimit">—</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary" id="generate">Собрать задание</button><button class="btn btn-ghost" id="saveIdea" disabled>Сохранить идею</button></div>
+    </section>
+    <section class="card" style="margin-top:14px"><h3>Сохранённые идеи</h3><div id="savedList" style="display:grid;gap:8px"></div></section>
+  </div>YPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Творческая мастерская — Artsforme</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,23 +94,25 @@
 <script src="js/themes.js"></script>
 <script src="js/app.js"></script>
 <script>
-function onReady() {
-  rollIdea(); // Сразу показываем первую идею
-}
-
-window.rollIdea = function() {
-  const pool = APP_DATA.CREATIVE_TASKS;
-  const random = pool[Math.floor(Math.random() * pool.length)];
-  
-  document.getElementById('ideaTitle').textContent = random.title;
-  document.getElementById('ideaDesc').innerHTML = `
-    Игра: <b>${random.game}</b><br>
-    ${random.desc || ''}
-  `;
-  document.getElementById('ideaIcon').className = 'icon icon-palette idea-mark';
-};
-
-APP.boot();
+const BANK=[
+['character','medium','Персонаж с читаемым силуэтом','Разработай героя, чей характер считывается по общей форме, одежде и позе.','1. Сделай три маленьких силуэта. 2. Выбери один и уточни крупные массы. 3. Добавь одежду поверх конструкции. 4. Заверши ограниченной палитрой.','Лист с тремя силуэтами и одним законченным персонажем.','Не добавляй мелкие украшения, пока силуэт не читается в маленьком размере.'],
+['head','medium','Голова в трёх ракурсах','Разработай одну стилизованную голову спереди, в три четверти и сбоку.','1. Наметь объём черепа и челюсти. 2. Проведи ось лица. 3. Расположи нос как выступающую форму. 4. Раздели волосы на крупные пряди, обхватывающие голову.','Три согласованных ракурса одной головы.','Не копируй один и тот же контур лица во всех ракурсах.'],
+['head','low','Причёска как цельная форма','Создай причёску из крупных масс, чтобы волосы не выглядели наклеенными полосками.','1. Нарисуй голову без волос. 2. Обозначь общий объём причёски. 3. Раздели его на 3–5 крупных прядей. 4. Покажи, что лежит спереди, а что уходит за голову.','Одна голова с тремя вариантами причёски.','Не прорисовывай отдельные волоски; работай крупными группами.'],
+['clothes','medium','Куртка с видимой изнанкой','Нарисуй раскрытую куртку так, чтобы внутренняя сторона читалась частью одной вещи.','1. Наметь корпус и плечи. 2. Построй внешний контур куртки. 3. Покажи толщину борта и место выворачивания. 4. Добавь складки от натяжения и сжатия.','Персонаж в раскрытой куртке с лицевой и внутренней сторонами ткани.','Изнанка должна повторять конструкцию куртки и соединяться с внешней тканью.'],
+['clothes','high','Складки на согнутом рукаве','Разбери, как ткань меняется на локте, когда рука сгибается.','1. Наметь руку. 2. Отметь зоны натяжения у плеча, локтя и запястья. 3. Проведи крупные складки между натяжением и сжатием. 4. Уточни только складки, объясняющие форму.','Два варианта рукава: свободный и натянутый.','Не заполняй поверхность одинаковыми зигзагами.'],
+['form','medium','Голова, шея и плечи','Сделай поворот головы так, чтобы шея соединяла её с корпусом, а не выглядела приставленной.','1. Обозначь направление головы и грудной клетки. 2. Найди наклон шеи. 3. Покажи переход трапеций в плечи. 4. Проверь перекрытия подбородка, шеи и воротника.','Три наброска с разным поворотом головы.','Проверяй общую ось и переходы, а не только отдельные части.'],
+['form','low','Аксессуар в трёх ракурсах','Выбери шапку, рюкзак или наплечник и покажи его в трёх поворотах.','1. Определи общий объём. 2. Наметь ось и крупные плоскости. 3. Проверь толщину и места крепления. 4. Сравни силуэты.','Три ракурса одного аксессуара.','Предмет должен сохранять толщину и узнаваемость.'],
+['light','medium','Один персонаж, один источник света','Покажи, как свет проходит по голове, волосам, одежде и аксессуарам.','1. Выбери источник света. 2. Отметь направление на крупных массах. 3. Раздели свет и тень. 4. Добавь контактные и падающие тени там, где они объясняют соприкосновение.','Персонаж в трёх крупных тональных группах.','Не добавляй контурный свет повсюду.'],
+['light','high','Три материала в одном костюме','Сделай ткань, металл и матовую поверхность различимыми при одном освещении.','1. Нарисуй костюм с тремя материалами. 2. Сохрани направление света. 3. Различи характер блика и перехода тона. 4. Сравни результат в чёрно-белом виде.','Фрагмент костюма с тремя читаемыми материалами.','Не меняй источник света ради каждого материала.'],
+['scene','medium','Персонаж взаимодействует с предметом','Создай сцену, где герой действительно взаимодействует с предметом.','1. Выбери простое действие. 2. Размести крупные массы сцены. 3. Свяжи позу с предметом через точки контакта. 4. Разведи планы.','Одна иллюстрация с персонажем и предметом.','Главное действие должно читаться без мелких деталей фона.'],
+['creature','medium','Существо с необычной анатомией','Придумай существо, чья форма связана с понятным способом движения.','1. Реши, как оно передвигается. 2. Сделай три силуэта. 3. Обозначь главную массу и опорные части. 4. Добавь детали, поддерживающие движение.','Три силуэта и одно уточнённое существо.','Каждая крупная деталь должна объяснять функцию или характер.'],
+['creature','high','Мягкие и жёсткие формы','Сочетай органические массы с панцирем, бронёй или механическими деталями.','1. Выбери основную мягкую массу. 2. Добавь 2–3 жёстких элемента. 3. Покажи соединения и перекрытия. 4. Проверь силуэт и возможность движения.','Дизайн существа с обозначенными материалами и соединениями.','Не превращай все части в одинаковые геометрические блоки.']
+];
+let current=null;const $=id=>document.getElementById(id);
+function generate(){const f=$('focus').value,d=$('level').value;let pool=BANK.filter(x=>x[0]===f&&(d==='any'||x[1]===d));if(!pool.length)pool=BANK.filter(x=>x[0]===f);current=pool[Math.floor(Math.random()*pool.length)];$('ideaTitle').textContent=current[2];$('ideaDesc').textContent=current[3]+' Формат: '+$('format').value.toLowerCase()+'.';$('ideaSteps').textContent=current[4];$('ideaOutput').textContent=current[5];$('ideaLimit').textContent=current[6];$('saveIdea').disabled=false}
+function saved(){try{return JSON.parse(localStorage.getItem('artsforme_saved_ideas')||'[]')}catch(e){return []}}
+function renderSaved(){const a=saved();$('savedList').innerHTML=a.length?a.map((x,i)=>'<div class="saved-idea"><strong>'+String(x.title).replace(/[&<>"]/g,'')+'</strong><button type="button" data-remove="'+i+'">Удалить</button></div>').join(''):'<p style="font-size:12px;color:var(--muted)">Пока ничего не сохранено.</p>';$('savedList').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const v=saved();v.splice(Number(b.dataset.remove),1);localStorage.setItem('artsforme_saved_ideas',JSON.stringify(v));renderSaved()}))}
+$('generate').addEventListener('click',generate);$('saveIdea').addEventListener('click',()=>{if(!current)return;const a=saved();if(!a.some(x=>x.title===current[2]))a.unshift({title:current[2],desc:current[3],steps:current[4],output:current[5],limit:current[6]});localStorage.setItem('artsforme_saved_ideas',JSON.stringify(a.slice(0,30)));renderSaved()});renderSaved();
 </script>
 </body>
 </html>
