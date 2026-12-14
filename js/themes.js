@@ -27,5 +27,21 @@ function applyTheme(themeId) {
   }
   document.body.dataset.theme = themeId;
   localStorage.setItem('artist_theme', themeId);
+  try {
+    const c = JSON.parse(localStorage.getItem('artsforme_customization') || 'null');
+    if (c) {
+      const overrides = {'--bg':c.bg,'--card':c.card,'--accent':c.accent,'--text':c.text,'--accent2':c.accent,'--accent-soft':c.accent+'22'};
+      for (const [k,v] of Object.entries(overrides)) if (v) document.documentElement.style.setProperty(k,v);
+      const fonts = {system:'system-ui, sans-serif',serif:'Georgia, serif',mono:'ui-monospace, monospace',rounded:'Trebuchet MS, sans-serif'};
+      document.body.style.fontFamily = fonts[c.font] || t.font;
+      document.body.dataset.density = c.density || 'comfortable';
+      document.body.dataset.radius = c.radius || 'soft';
+      document.body.style.setProperty('--custom-card-padding', c.density === 'compact' ? '12px' : '20px');
+      document.body.style.setProperty('--custom-radius', c.radius === 'sharp' ? '4px' : c.radius === 'round' ? '22px' : '12px');
+      let style = document.getElementById('artsforme-custom-css');
+      if (!style) { style = document.createElement('style'); style.id = 'artsforme-custom-css'; document.head.appendChild(style); }
+      style.textContent = 'body[data-density="compact"] .card, body[data-density="compact"] .custom-section { padding: 12px !important; } body[data-radius="sharp"] .card, body[data-radius="sharp"] .custom-section { border-radius: 4px !important; } body[data-radius="round"] .card, body[data-radius="round"] .custom-section { border-radius: 22px !important; }';
+    }
+  } catch (e) { /* ignore invalid local customization */ }
 }
 window.APP_THEMES = { THEMES, applyTheme };
