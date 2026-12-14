@@ -75,7 +75,9 @@ function lessonInfo(id){
  return null;
 }
 function renderTasks(){
- const wrap=document.getElementById('tasksWrap');let items=[];
+ const wrap=document.getElementById('tasksWrap');
+ if(!wrap || !window.APP_DATA){return;}
+ let items=[];
  if(currentFilter==='all'||currentFilter==='lesson'){
   Object.keys(APP_DATA.LESSON_TASKS).forEach(id=>{const t=APP_DATA.LESSON_TASKS[id],meta=lessonInfo(t.lesson);items.push({...t,id,type:'lesson',meta});});
  }
@@ -95,7 +97,11 @@ function renderTasks(){
 }
 function escapeTask(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 window.toggleTask=function(id){APP.toggleTask(id);renderTasks();};
-APP.boot();
+APP.boot().catch(error=>{
+ console.error('Artsforme: ошибка запуска практики',error);
+ const wrap=document.getElementById('tasksWrap');
+ if(wrap)wrap.innerHTML='<div class="empty"><h3>Не удалось загрузить практику</h3><p>Обнови страницу. Данные прогресса не затрагиваются.</p></div>';
+});
 </script>
 </body>
 </html>
