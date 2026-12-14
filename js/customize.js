@@ -12,6 +12,9 @@ function apply(){
  document.body.dataset.density=settings.density;document.body.dataset.radius=settings.radius;
  document.body.style.setProperty('--custom-card-padding',settings.density==='compact'?'12px':'20px');
  document.body.style.setProperty('--custom-radius',settings.radius==='sharp'?'4px':settings.radius==='round'?'22px':'12px');
+ let style=document.getElementById('artsforme-custom-css');
+ if(!style){style=document.createElement('style');style.id='artsforme-custom-css';document.head.appendChild(style)}
+ style.textContent='body[data-density="compact"] .card, body[data-density="compact"] .custom-section { padding: 12px !important; } body[data-radius="sharp"] .card, body[data-radius="sharp"] .custom-section { border-radius: 4px !important; } body[data-radius="round"] .card, body[data-radius="round"] .custom-section { border-radius: 22px !important; }';
 }
 function render(){
  ['bg','card','accent','text'].forEach(k=>{$(k+'Color').value=settings[k];$(k+'Value').textContent=settings[k]});
