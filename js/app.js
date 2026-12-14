@@ -10,6 +10,7 @@ function initDB(){
     };
     req.onsuccess = e=>{ db = e.target.result; res(); };
     req.onerror = rej;
+    req.onblocked = () => rej(new Error('IndexedDB заблокирована другим открытым соединением'));
   });
 }
 function dbPut(x){return new Promise((res,rej)=>{const t=db.transaction('images','readwrite');t.objectStore('images').put(x);t.oncomplete=res;t.onerror=rej;});}
@@ -219,7 +220,14 @@ function initTheme(){
 }
 
 async function boot(){
-  await initDB();
+  // IndexedDB is needed only for gallery images. Its failure must not block
+  // the rest of the application (lessons, tasks, progress and themes).
+  try {
+    await initDB();
+  } catch (error) {
+    db = null;
+    console.warn('Artsforme: IndexedDB недоступна; продолжаем без хранилища изображений.', error);
+  }
   initTheme();
   checkAchievements();
   if(typeof onReady === 'function') onReady();
