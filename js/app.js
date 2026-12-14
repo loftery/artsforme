@@ -10,6 +10,7 @@ function initDB(){
     };
     req.onsuccess = e=>{ db = e.target.result; res(); };
     req.onerror = rej;
+    req.onblocked = () => rej(new Error('IndexedDB заблокирована другим открытым соединением'));
   });
 }
 function dbPut(x){return new Promise((res,rej)=>{const t=db.transaction('images','readwrite');t.objectStore('images').put(x);t.oncomplete=res;t.onerror=rej;});}
