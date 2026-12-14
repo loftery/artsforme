@@ -527,3 +527,11 @@ body[data-radius="round"] .workshop-head,body[data-radius="round"] .workshop-car
  .app-bottom-nav a span:last-child{max-width:100%;overflow:hidden;text-overflow:clip}
  .app-bottom-nav a .icon{width:21px;height:21px}
 }
+
+/* Always-visible mobile shortcut to the profile */
+.mobile-profile-shortcut{display:none}
+@media(max-width:899px){
+ .mobile-profile-shortcut{position:fixed;right:14px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:7px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;line-height:1;box-shadow:0 5px 18px rgba(0,0,0,.28);text-decoration:none}
+ .mobile-profile-shortcut .icon{width:18px;height:18px;flex:none}
+ .mobile-profile-shortcut:active{transform:scale(.97)}
+}
