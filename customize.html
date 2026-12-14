@@ -1,15 +1,70 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мастерская оформления — Artsforme</title><link rel="stylesheet" href="css/style.css"><style>
-.custom-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px}.custom-section{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:14px}.custom-section h3{margin-top:0}.control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.control-row:last-child{border:0}.control-row label{font-size:14px}.control-row select,.control-row input[type=text]{max-width:180px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.color-control{display:flex;gap:10px;align-items:center}.color-control input{width:42px;height:34px;border:0;background:transparent}.preview{padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);position:sticky;top:15px}.preview-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:12px}.preview-button{display:inline-block;padding:9px 13px;border-radius:8px;background:var(--accent);color:white;margin-top:8px}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn-row button{cursor:pointer}@media(max-width:760px){.custom-layout{grid-template-columns:1fr}.preview{position:static}}
-</style></head><body>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101722"><title>Оформление — Artsforme</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.custom-hero{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(125deg,var(--card),var(--bg2));margin-bottom:18px}
+.custom-hero h1{margin:0 0 6px}.custom-hero p{margin:0;color:var(--muted);max-width:680px;line-height:1.6}
+.custom-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.custom-status strong{font-size:14px;color:var(--accent2)}.custom-status small{color:var(--muted)}
+.custom-progress{height:7px;flex:1;min-width:120px;background:var(--bg);border-radius:20px;overflow:hidden}.custom-progress i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.custom-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:16px;align-items:start}
+.custom-main{display:grid;gap:14px}.custom-section{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.custom-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.custom-section h2{font-size:17px;margin:0}.custom-section-head p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.unlock-label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.theme-card{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--text);min-width:0}
+.theme-card.unlocked{cursor:pointer}.theme-card.unlocked:hover,.theme-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-soft)}
+.theme-card.locked{opacity:.62;cursor:not-allowed}.theme-sample{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(128,128,128,.25)}
+.theme-sample i{width:12px;height:12px;border-radius:50%;border:1px solid #ffffff55}.theme-card strong{font-size:12px}.theme-card small{font-size:10px;color:var(--muted);line-height:1.35}
+.lock-line{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}
+.custom-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.color-row,.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.color-row:last-child,.setting-row:last-child{border:0}.color-row label,.setting-row label{font-size:13px}
+.color-input{display:flex;align-items:center;gap:8px}.color-input input{width:38px;height:32px;border:0;background:transparent;padding:0;cursor:pointer}.color-input code{font-size:10px;color:var(--muted)}
+.setting-row select{max-width:150px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text)}
+.locked-control{opacity:.55}.locked-control input,.locked-control select{pointer-events:none}
+.unlock-note{font-size:11px;color:var(--muted);margin:8px 0 0}
+.preview{position:sticky;top:14px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--bg2)}
+.preview h2{font-size:15px;margin:0 0 5px}.preview>p{font-size:11px;color:var(--muted);margin:0}
+.preview-card{padding:14px;margin-top:12px;border:1px solid var(--line);border-radius:var(--custom-radius,12px);background:var(--card);color:var(--text)}
+.preview-card h3{margin:0 0 6px;font-size:15px}.preview-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.preview-button{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;font-size:11px;font-weight:700}
+.preview-bar{height:7px;background:var(--bg);border-radius:20px;margin-top:12px;overflow:hidden}.preview-bar i{display:block;width:64%;height:100%;background:var(--accent)}
+.custom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.custom-actions button{cursor:pointer}
+#saveStatus{min-height:18px;font-size:11px;color:var(--muted);margin:9px 0 0}
+@media(max-width:760px){.custom-layout{grid-template-columns:1fr}.preview{position:static}.custom-controls{grid-template-columns:1fr}}
+</style></head>
+<body>
 <div class="topbar"><div class="brand"><div class="brand-mark">A</div><span>Artsforme</span></div></div>
-<nav class="sidebar" aria-label="Основная навигация"><a href="index.html">⌂ Дашборд</a><a href="learn.html">▤ Обучение</a><a href="tasks.html">☷ Задачи</a><a href="gallery.html">▧ Галерея</a><a href="styles.html">◈ Стили</a><a href="ideas.html">✧ Идеи</a><a href="progress.html">♜ Прогресс</a><a href="customize.html" class="active">⚙ Оформление</a></nav>
-<div class="main-wrap"><main class="content"><h1>Мастерская оформления</h1><p class="sub">Настрой интерфейс под себя: палитра, акцент, шрифт и плотность.</p>
-<div class="custom-layout"><div>
-<section class="custom-section"><h3>Готовые темы</h3><div id="themeChoices" class="swatches"></div><p class="section-note" id="themeName"></p></section>
-<section class="custom-section"><h3>Своя палитра</h3><div class="control-row"><label for="bgColor">Фон страницы</label><div class="color-control"><input type="color" id="bgColor"><span id="bgValue"></span></div></div><div class="control-row"><label for="cardColor">Карточки</label><div class="color-control"><input type="color" id="cardColor"><span id="cardValue"></span></div></div><div class="control-row"><label for="accentColor">Акцентный цвет</label><div class="color-control"><input type="color" id="accentColor"><span id="accentValue"></span></div></div><div class="control-row"><label for="textColor">Основной текст</label><div class="color-control"><input type="color" id="textColor"><span id="textValue"></span></div></div></section>
-<section class="custom-section"><h3>Вид интерфейса</h3><div class="control-row"><label for="fontChoice">Шрифт</label><select id="fontChoice"><option value="system">Системный</option><option value="serif">С засечками</option><option value="mono">Моноширинный</option><option value="rounded">Округлый</option></select></div><div class="control-row"><label for="density">Плотность карточек</label><select id="density"><option value="comfortable">Свободная</option><option value="compact">Компактная</option></select></div><div class="control-row"><label for="radius">Скругление</label><select id="radius"><option value="soft">Мягкое</option><option value="sharp">Угловатое</option><option value="round">Сильное</option></select></div></section>
-<div class="btn-row"><button class="btn btn-primary" id="saveCustom">Сохранить оформление</button><button class="btn btn-ghost" id="resetCustom">Сбросить настройки</button></div><p class="section-note" id="saveStatus" aria-live="polite"></p>
-</div><aside class="preview"><strong>Предпросмотр</strong><div class="preview-card"><h3 style="margin-top:0">Моя мастерская</h3><p>Так будут выглядеть карточки, текст и элементы управления.</p><span class="preview-button">Пример кнопки</span></div><div class="preview-card"><strong>Карточка прогресса</strong><div class="xp-bar" style="margin-top:12px"><div class="xp-fill" style="width:64%"></div></div><small style="display:block;margin-top:8px;color:var(--muted)">64% до следующего этапа</small></div></aside></div>
-</main></div><nav class="bottom-nav"><a href="index.html"><span>⌂</span><span>Главная</span></a><a href="learn.html"><span>▤</span><span>Уроки</span></a><a href="tasks.html"><span>☷</span><span>Задачи</span></a><a href="gallery.html"><span>▧</span><span>Галерея</span></a><a href="customize.html"><span>⚙</span><span>Оформление</span></a></nav>
-<script src="js/data.js"></script><script src="js/themes.js"></script><script src="js/app.js"></script><script src="js/customize.js"></script><script>APP.boot();</script></body></html>
+<nav class="sidebar" aria-label="Основная навигация">
+<a href="index.html"><span class="icon icon-home" aria-hidden="true"></span>Главная</a>
+<a href="learn.html"><span class="icon icon-book" aria-hidden="true"></span>Обучение</a>
+<a href="tasks.html"><span class="icon icon-task" aria-hidden="true"></span>Практика</a>
+<a href="gallery.html"><span class="icon icon-image" aria-hidden="true"></span>Галерея</a>
+<a href="styles.html"><span class="icon icon-palette" aria-hidden="true"></span>Стили</a>
+<a href="ideas.html"><span class="icon icon-bulb" aria-hidden="true"></span>Мастерская</a>
+<a href="progress.html"><span class="icon icon-task" aria-hidden="true"></span>Прогресс</a>
+<a href="customize.html" class="active"><span class="icon icon-palette" aria-hidden="true"></span>Оформление</a>
+<a href="settings.html"><span class="icon icon-settings" aria-hidden="true"></span>Профиль</a>
+</nav>
+<div class="main-wrap"><main class="content">
+<header class="custom-hero">
+<h1>Мастерская оформления</h1><p>Собирай собственный вид Artsforme. Новые темы и настройки открываются вместе с рангами — это отдельная коллекция наград за продвижение.</p>
+<div class="custom-status"><strong id="rankName">Начинающий</strong><small id="rankXp">0 XP</small><div class="custom-progress"><i id="rankProgress" style="width:0%"></i></div><small id="nextUnlock">Следующее открытие: …</small></div>
+</header>
+<div class="custom-layout">
+<div class="custom-main">
+<section class="custom-section"><div class="custom-section-head"><div><h2>Коллекция тем</h2><p>Каждая тема задаёт собственную палитру и атмосферу.</p></div><span class="unlock-label" id="themeCount"></span></div><div id="themeChoices" class="theme-grid"></div></section>
+<section class="custom-section"><div class="custom-section-head"><div><h2>Собственная палитра</h2><p>Точные цвета фона, карточек, акцента и текста.</p></div><span class="unlock-label" id="paletteLock"></span></div><div id="paletteControls" class="custom-controls"></div><p class="unlock-note" id="paletteHint"></p></section>
+<section class="custom-section"><div class="custom-section-head"><div><h2>Типографика и форма</h2><p>Шрифты, плотность интерфейса и характер скруглений.</p></div><span class="unlock-label">Открывается по рангам</span></div><div id="styleControls"></div></section>
+<div class="custom-actions"><button class="btn btn-primary" id="saveCustom">Сохранить оформление</button><button class="btn btn-ghost" id="resetCustom">Сбросить к стандартному</button></div><p id="saveStatus" aria-live="polite"></p>
+</div>
+<aside class="preview"><h2>Предпросмотр</h2><p>Изменения отображаются здесь сразу.</p><div class="preview-card"><h3>Моя мастерская</h3><p>Карточки, текст и элементы управления будут выглядеть так.</p><span class="preview-button">Пример кнопки</span></div><div class="preview-card"><strong>Прогресс обучения</strong><div class="preview-bar"><i></i></div><p style="margin-top:8px">64% до следующего этапа</p></div></aside>
+</div>
+</main></div>
+<nav class="bottom-nav"><a href="index.html"><span class="icon icon-home"></span><span>Главная</span></a><a href="learn.html"><span class="icon icon-book"></span><span>Уроки</span></a><a href="tasks.html"><span class="icon icon-task"></span><span>Практика</span></a><a href="gallery.html"><span class="icon icon-image"></span><span>Галерея</span></a><a href="settings.html"><span class="icon icon-settings"></span><span>Профиль</span></a></nav>
+<script src="js/data.js"></script><script src="js/themes.js"></script><script src="js/app.js"></script><script src="js/customize.js"></script><script>APP.boot();</script>
+</body></html>
