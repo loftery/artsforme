@@ -6,8 +6,7 @@
 .result-kicker{font-size:10px;letter-spacing:.1em;color:var(--accent2);font-weight:800}.result-card h2{font-size:22px;margin:8px 0}.result-card p{font-size:13px;line-height:1.65}.result-block{padding:11px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}.result-block strong{font-size:11px;color:var(--accent2)}.result-block p{margin:5px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.saved-list{display:grid;gap:8px;margin-top:10px}.saved-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg2)}.saved-item strong{font-size:12px}.saved-item button{border:0;background:none;color:var(--accent2)}.note{font-size:11px;color:var(--muted);line-height:1.5}@media(max-width:760px){.workshop-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="topbar"><div class="brand"><div class="brand-mark">A</div><span>Artsforme</span></div></div>
-<nav class="sidebar" aria-label="Основная навигация">
-<a href="index.html"><span class="icon icon-home"></span>Главная</a><a href="learn.html"><span class="icon icon-book"></span>Обучение</a><a href="tasks.html"><span class="icon icon-task"></span>Практика</a><a href="gallery.html"><span class="icon icon-image"></span>Галерея</a><a href="styles.html"><span class="icon icon-palette"></span>Стили</a><a href="ideas.html" class="active"><span class="icon icon-bulb"></span>Мастерская</a><a href="progress.html"><span class="icon icon-task"></span>Прогресс</a><a href="customize.html"><span class="icon icon-palette"></span>Оформление</a><a href="settings.html"><span class="icon icon-settings"></span>Профиль</a></nav>
+<div id="appNavigation"></div>
 <div class="main-wrap"><main class="content">
 <header class="workshop-head"><h1>Творческая мастерская</h1><p>Собирай задачу под нужный навык: персонажи, головы, волосы, одежда, складки, объём, свет, материалы и композиция. Каждая идея содержит порядок работы и конкретный результат.</p></header>
 <div class="workshop-grid">
@@ -24,7 +23,7 @@
 <div class="result-block"><strong>Порядок работы</strong><p id="ideaSteps">—</p></div><div class="result-block"><strong>Что должно получиться</strong><p id="ideaOutput">—</p></div><div class="result-block"><strong>Ограничение</strong><p id="ideaLimit">—</p></div>
 <div class="actions"><button class="btn btn-primary" id="saveIdea" disabled>Сохранить идею</button><button class="btn btn-ghost" id="another" disabled>Другой вариант</button></div></section>
 </div></main></div>
-<nav class="bottom-nav"><a href="index.html"><span class="icon icon-home"></span><span>Главная</span></a><a href="learn.html"><span class="icon icon-book"></span><span>Уроки</span></a><a href="tasks.html"><span class="icon icon-task"></span><span>Практика</span></a><a href="gallery.html"><span class="icon icon-image"></span><span>Галерея</span></a><a href="settings.html"><span class="icon icon-settings"></span><span>Профиль</span></a></nav>
+
 <script src="js/data.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/app.js"></script>
@@ -71,4 +70,5 @@ function generate(){
 function saved(){try{return JSON.parse(localStorage.getItem('artsforme_saved_ideas')||'[]')}catch(e){return []}}
 function renderSaved(){const a=saved();$('savedList').innerHTML=a.length?a.map((x,i)=>'<div class="saved-item"><strong>'+String(x.title).replace(/[&<>"]/g,'')+'</strong><button type="button" data-remove="'+i+'">Удалить</button></div>').join(''):'<p class="note">Пока ничего не сохранено.</p>';$('savedList').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const v=saved();v.splice(Number(b.dataset.remove),1);localStorage.setItem('artsforme_saved_ideas',JSON.stringify(v));renderSaved()}))}
 $('generate').addEventListener('click',generate);$('another').addEventListener('click',generate);$('saveIdea').addEventListener('click',()=>{if(!current)return;const a=saved();if(!a.some(x=>x.title===current[2]))a.unshift({title:current[2],desc:current[3],steps:current[4],output:current[5],limit:current[6],game:current[7]||'Общая задача'});localStorage.setItem('artsforme_saved_ideas',JSON.stringify(a.slice(0,30)));renderSaved()});renderSaved();
-</script></body></html>
+</script><script src="js/navigation.js"></script>
+</body></html>
